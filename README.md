@@ -16,7 +16,7 @@ It is recommended you JiJ to include the library as it has a small footprint.
 
 ```kts
 repositories {
-    maven("https://maven.supersanta.me/snapshots")
+    maven("https://maven.casualchampionships.net/snapshots")
 }
 
 dependencies {
@@ -42,7 +42,7 @@ See below for an example:
 ```java
 public class ExampleMod implements ModInitializer {
     public static final Keybind exampleKeybind = KeybindManager.register(
-        ResourceLocation.parse("modid:my_keybind"),
+        Identifier.parse("modid:my_keybind"),
         InputKeys.of(InputConstants.KEY_LSHIFT, InputConstants.KEY_F6)
     );
 
@@ -97,7 +97,7 @@ public class ExampleConfig {
 public class ExampleMod implements ModInitializer { 
     // YACL config handler
     public static final ConfigClassHandler<ExampleConfig> HANDLER = ConfigClassHandler.createBuilder(ExampleConfig.class)
-        .id(ResourceLocation.fromNamespaceAndPath("modid", "config"))
+        .id(Identifier.fromNamespaceAndPath("modid", "config"))
         .serializer(config -> {
             return GsonConfigSerializerBuilder.create(config)
                 .setPath(FabricLoader.getInstance().getConfigDir().resolve("example-config.json"))
@@ -117,7 +117,7 @@ public class ExampleMod implements ModInitializer {
         HANDLER.load();
 
         exampleKeybind = KeybindManager.register(
-            ResourceLocation.parse(EXAMPLE_KEYBIND_ID),
+            Identifier.parse(EXAMPLE_KEYBIND_ID),
             // We load the input keys for the keybind
             HANDLER.instance().exampleKeybindKeys
         );
