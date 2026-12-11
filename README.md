@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    include(implementation("me.senseiwells:simple-keybinding-library:0.6.3+26.4")!!)
+    include(implementation("me.senseiwells:simple-keybinding-library:0.7.0+26.4")!!)
 }
 ```
 
