@@ -74,15 +74,15 @@ public class KeybindEntry extends KeyBindsList.Entry {
 	}
 
 	@Override
-	public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+	public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 		int scrollbarPosition = this.list.getRowRight() + 8;
 		int resetButtonX = scrollbarPosition - this.resetButton.getWidth() - 10;
 		int buttonY = this.getContentY() - 2;
 		this.resetButton.setPosition(resetButtonX, buttonY);
-		this.resetButton.extractRenderState(graphics, mouseX, mouseY, a);
+		this.resetButton.extractRenderState(graphics);
 		int changeButtonX = resetButtonX - 5 - this.changeButton.getWidth();
 		this.changeButton.setPosition(changeButtonX, buttonY);
-		this.changeButton.extractRenderState(graphics, mouseX, mouseY, a);
+		this.changeButton.extractRenderState(graphics);
 		Font font = Minecraft.getInstance().font;
 		graphics.text(font, this.keybind.name(), this.getContentX(), this.getContentYMiddle() - 9 / 2, -1);
 	}
